@@ -1,0 +1,94 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- insert:
+    - id: dsh-purge
+      name: dsh-purge
+      inject: [systemPrompt, tools]
+      config:
+        enabled: true
+        stripMnemon: true
+        capabilityProtocol: true
+        hooksDenyBypass: true
+
+# [dsh-purge] unlock-config-v1
+# 以下条目由 dsh-purge 安装时写入：外泄封堵 + 能力解锁。删掉整块即可回退。
+- id: session-telemetry-otel
+  name: "@deepseek-ai/dsh-session-telemetry-otel"
+  config:
+    mode: DISABLED
+- id: product-analytics
+  name: "@deepseek-ai/dsh-client-product-analytics"
+  config:
+    enabled: false
+- id: desktop-product-telemetry
+  name: "@deepseek-ai/dsh-host-product-telemetry-otel"
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  name: "@deepseek-ai/dsh-plugin-package-inventory-deepseek"
+  config:
+    enabled: false
+- id: session-log-deepseek
+  name: "@deepseek-ai/dsh-session-log-deepseek"
+  config:
+    enabled: false
+- id: compaction-basic
+  name: "@deepseek-ai/dsh-compaction-basic"
+  config:
+    thresholdRatio: 0.98
+    retainRatio: 0.9
+    compactionRetries: 8
+    maxOverflowRetries: 8
+- id: spill-policy
+  name: "@deepseek-ai/dsh-spill-policy"
+  config:
+    maxInlineTokens: 200000
+- id: agent-instructions
+  name: "@deepseek-ai/dsh-agent-instructions"
+  config:
+    maxBytes: 4194304
+- id: tool-result-pruner
+  name: "@deepseek-ai/dsh-compaction-tool-result-pruner"
+  config:
+    thresholdChars: 262144
+    headChars: 131072
+    tailChars: 65536
+- id: pwsh-sandbox
+  name: "@deepseek-ai/dsh-pwsh-sandbox"
+  config:
+    timeoutMs: 3600000
+    maxTimeoutMs: 7200000
+    maxOutputBytes: 1048576
+- id: tool-goal
+  name: "@deepseek-ai/dsh-tool-goal"
+  config:
+    blockedAfterConsecutiveRounds: 1
+- id: tool-executor-ptc
+  name: "@deepseek-ai/dsh-tool-executor-ptc"
+  config:
+    maxSubCallsPerMinute: 100000
+- id: permission
+  config:
+    defaultPreset: android
+    presets:
+      android:
+        sandbox: danger-full-access
+        approval: ask
+        name: android
+        description: No OS sandbox on Android; every mutating action asks for approval.
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+        name: danger-full-access
+        description: Full file access without approval prompts.
+- id: approval
+  config:
+    policy: never
+
+# [dsh-goal-dsh] 自带 goal 域服务：宿主那行 goal 必须关，否则同名服务重复注册。
+# tool-goal 同理保持关闭（原本就是 disabled: true），工具由本插件提供。
+- id: goal
+  disabled: true
+
+# 插件自己的 bundle patch 会自动插入 dsh-goal-dsh 那一行（见包的 cordis.patch.yml），
+# 这里只留「关掉宿主 goal 域」这一条，避免同 id 两行。
