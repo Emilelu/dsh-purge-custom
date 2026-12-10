@@ -1,0 +1,25 @@
+{
+  "name": "dsh-profile-android",
+  "private": true,
+  "dependencies": {
+    "@fffangchenghao/dsh-web-search": "0.24.8",
+    "@local/xingchi-turn-guard-dsh": "file:/data/data/io.github.jackwener.dsh/files/home/xingchi-turn-guard-dsh",
+    "dsh-plugin-guide": "0.3.39",
+    "dsh-purge": "file:../../../home/dsh-purge",
+    "@local/dsh-goal-dsh": "file:/data/data/io.github.jackwener.dsh/files/home/dsh-goal-dsh"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-sdk-app",
+        "@dsh-android/bundle-android",
+        "@fffangchenghao/dsh-web-search",
+        "dsh-plugin-guide",
+        "@local/xingchi-turn-guard-dsh",
+        "dsh-purge",
+        "@local/dsh-goal-dsh"
+      ]
+    }
+  }
+}
