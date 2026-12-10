@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "suspended": {},
+  "safeMode": {
+    "active": false,
+    "savedBundles": []
+  },
+  "installedFrom": {
+    "dsh-purge": {
+      "kind": "file",
+      "input": "file:../../../home/dsh-purge",
+      "spec": "file:../../../home/dsh-purge",
+      "at": 1796925234805
+    },
+    "@local/dsh-goal-dsh": {
+      "kind": "file",
+      "input": "@local/dsh-goal-dsh",
+      "spec": "@local/dsh-goal-dsh",
+      "at": 1796925234805
+    },
+    "@local/xingchi-turn-guard-dsh": {
+      "kind": "file",
+      "input": "@local/xingchi-turn-guard-dsh",
+      "spec": "@local/xingchi-turn-guard-dsh",
+      "at": 1796925234805
+    }
+  },
+  "askBeforeCall": [],
+  "pendingRemoval": [],
+  "updates": {
+    "checkedAt": 1796920551755,
+    "latest": {
+      "@fffangchenghao/dsh-web-search": {
+        "version": "0.24.8",
+        "compatible": true
+      },
+      "dsh-plugin-guide": {
+        "version": "0.5.12",
+        "compatible": false
+      }
+    }
+  },
+  "notices": [],
+  "activated": [],
+  "sourcePreferences": {
+    "github": "https://cdn.jsdelivr.net"
+  }
+}
