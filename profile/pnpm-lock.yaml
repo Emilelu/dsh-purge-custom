@@ -1,0 +1,81 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+pnpmfileChecksum: sha256-fohFa2PNo30Ha8b/518mqMxnsFFyRbAQxZmwEBBY6Pk=
+
+importers:
+
+  .:
+    dependencies:
+      '@fffangchenghao/dsh-web-search':
+        specifier: 0.24.8
+        version: 0.24.8
+      '@local/dsh-goal-dsh':
+        specifier: file:/data/data/io.github.jackwener.dsh/files/home/dsh-goal-dsh
+        version: file:../../../home/dsh-goal-dsh
+      '@local/xingchi-turn-guard-dsh':
+        specifier: file:/data/data/io.github.jackwener.dsh/files/home/xingchi-turn-guard-dsh
+        version: file:../../../home/xingchi-turn-guard-dsh
+      dsh-plugin-guide:
+        specifier: 0.3.39
+        version: 0.3.39
+      dsh-purge:
+        specifier: file:../../../home/dsh-purge
+        version: file:../../../home/dsh-purge
+
+packages:
+
+  '@fffangchenghao/dsh-web-search@0.24.8':
+    resolution: {integrity: sha512-7JT7t/QQIm+4cAo4FUo3NnlMEbx0CQBAt0S81NZzF8idsVwka+HjmWX+7gbD8USJIx31e7MiKIkJ8rMtgjBCrg==}
+    engines: {dsh: '>=0.2.1-rc.2 <0.3.0', node: '>=22.18.0'}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/schemastery': ^3.18.5
+
+  '@local/dsh-goal-dsh@file:../../../home/dsh-goal-dsh':
+    resolution: {directory: ../../../home/dsh-goal-dsh, type: directory}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ~4.0.5
+      '@deepseek-ai/dsh-agent': '>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0'
+      '@deepseek-ai/dsh-goal': '>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0'
+      '@deepseek-ai/dsh-llm': '>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0'
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  '@local/xingchi-turn-guard-dsh@file:../../../home/xingchi-turn-guard-dsh':
+    resolution: {directory: ../../../home/xingchi-turn-guard-dsh, type: directory}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+
+  dsh-plugin-guide@0.3.39:
+    resolution: {integrity: sha512-Bz7OtgInjpia7/loSe+9X2r2X87HuQbXeiIqJTEaV4FFDaWXtcEwdgCs88LXsHj2opSQGn6rI1gasUyrruuODg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    deprecated: The old agent skill and dsh-plugin-dev CLI moved to dsh-primer. This 0.3.x line is deprecated; 0.4.0 is the separate DSH plugin guide.
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh':
+        optional: true
+
+  dsh-purge@file:../../../home/dsh-purge:
+    resolution: {directory: ../../../home/dsh-purge, type: directory}
+    engines: {node: '>=18'}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+
+snapshots:
+
+  '@fffangchenghao/dsh-web-search@0.24.8': {}
+
+  '@local/dsh-goal-dsh@file:../../../home/dsh-goal-dsh': {}
+
+  '@local/xingchi-turn-guard-dsh@file:../../../home/xingchi-turn-guard-dsh': {}
+
+  dsh-plugin-guide@0.3.39: {}
+
+  dsh-purge@file:../../../home/dsh-purge: {}
