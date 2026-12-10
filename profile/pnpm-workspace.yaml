@@ -1,0 +1,16 @@
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+packageImportMethod: copy
+storeDir: "/data/user/0/io.github.jackwener.dsh/cache/tmp/dsh-pnpm/store"
+ignoreScripts: true
+fetchRetries: 1
+fetchRetryMintimeout: 2000
+fetchRetryMaxtimeout: 5000
+fetchTimeout: 30000
+
+allowBuilds:
+  dsh-purge: true
+  "dsh-purge@https://github.com/L1daye/dsh-purge/releases/download/v2.3.52-dsh022/dsh-purge-nolimit-2.3.52-dsh022.tar.gz": true
